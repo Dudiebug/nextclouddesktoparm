@@ -4,7 +4,7 @@
   - SPDX-FileCopyrightText: 2011 Nextcloud GmbH and Nextcloud contributors
   - SPDX-License-Identifier: GPL-2.0-or-later
 -->
-# Nextcloud Desktop Client for Windows ARM64
+# Nextcloud Desktop Client for Windows on ARM (ARM64)
 
 **An unofficial native ARM64 build of the Nextcloud desktop sync client for Windows on ARM.** Intended for Windows ARM64 PCs such as Snapdragon X Elite and X Plus laptops, Surface Laptop 7, Surface Pro 11, and Windows Dev Kit 2023.
 
