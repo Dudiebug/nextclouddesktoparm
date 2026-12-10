@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nextcloud Desktop for Windows on ARM (ARM64) - unofficial native client</title>
+<meta name="description" content="Download an unofficial native ARM64 Nextcloud desktop sync client for Windows on ARM: Snapdragon X Elite and X Plus, Surface Pro 11, Surface Laptop 7.">
+<link rel="canonical" href="https://dudiebug.github.io/nextclouddesktoparm/">
+<style>
+:root{color-scheme:light dark}
+body{font:17px/1.6 system-ui,sans-serif;max-width:42rem;margin:0 auto;padding:2rem 16px}
+.dl{display:inline-block;padding:.7rem 1.2rem;border-radius:8px;background:#0b63ce;color:#fff;text-decoration:none}
+h1{line-height:1.25}
+</style>
+</head>
+<body>
+<h1>Nextcloud Desktop for Windows on ARM (ARM64)</h1>
+<p>An unofficial, community-built native ARM64 version of the Nextcloud desktop sync client for Windows. It is not made or supported by Nextcloud GmbH.</p>
+<p><a class="dl" href="https://github.com/Dudiebug/nextclouddesktoparm/releases/latest">Download the latest ARM64 installer</a></p>
+
+<h2>Which PCs it is for</h2>
+<p>Windows on ARM computers, such as Snapdragon X Elite and X Plus laptops, Surface Pro 11, Surface Laptop 7 and Windows Dev Kit 2023. Windows shows "ARM-based processor" under Settings, System, About. It is not a Linux ARM, Raspberry Pi, Android or Nextcloud server package.</p>
+
+<h2>Install</h2>
+<ol>
+<li>Exit any running Nextcloud client and back up important files.</li>
+<li>Download the <code>.exe</code> from the latest release and compare it with <code>SHA256SUMS.txt</code>.</li>
+<li>Run it and sign in with your Nextcloud server URL.</li>
+</ol>
+<p>The installer is unofficial and may be unsigned, so Windows can show a trust warning.</p>
+
+<h2>How it is built</h2>
+<p>Each release is built from the matching upstream Nextcloud Desktop tag on a Windows ARM64 runner, and is published only if the build, client tests and native binary checks pass.</p>
+
+<p><a href="https://github.com/Dudiebug/nextclouddesktoparm">Source code on GitHub</a> · <a href="https://github.com/Dudiebug/nextclouddesktoparm/releases">All releases</a> · <a href="https://nextcloud.com/install/#install-clients">Official Nextcloud downloads</a></p>
+</body>
+</html>
