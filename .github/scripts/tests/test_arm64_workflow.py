@@ -152,6 +152,26 @@ class Arm64WorkflowTests(unittest.TestCase):
         self.assertIn("startsWith(github.ref, 'refs/heads/arm64/stable-') && 'arm64-deps-'", keys[1])
         self.assertIn("format('arm64-deps-{0}-phase-', env.ARM64_CACHE_FINGERPRINT)", keys[1])
 
+    def test_dependency_builds_retry_only_through_the_crash_wrapper(self):
+        text = WORKFLOW.read_text(encoding="utf-8")
+        wrapper = "& python '.github/scripts/arm64_craft_retry.py' -- python \"$env:CRAFT_MASTER_LOCATION/CraftMaster.py\""
+        for name in ("01 - foundation", "02 - Qt Base", "03 - Qt Declarative", "04 - Qt modules",
+                     "05 - supporting libraries"):
+            step = re.search(
+                rf"(?ms)^      - name: Build dependency checkpoint {re.escape(name)}\n(?P<body>.*?)(?=^      - name: )",
+                text,
+            )
+            self.assertIsNotNone(step, name)
+            body = step.group("body")
+            self.assertIn(wrapper, body, name)
+            # The exit code of the wrapper still fails the step.
+            self.assertIn("if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }", body[body.index(wrapper):])
+        self.assertIn(wrapper + " --config $env:CRAFT_MASTER_CONFIG --target $env:CRAFT_TARGET -c --install-deps nextcloud-client", text)
+        # The client build, its tests and packaging are never retried.
+        for line in text.splitlines():
+            if "nextcloud-client *> $log" in line or "--package nextcloud-client" in line:
+                self.assertNotIn("arm64_craft_retry", line)
+
     def test_craftmaster_is_cloned_from_kdes_github_mirror(self):
         text = WORKFLOW.read_text(encoding="utf-8")
         # Upstream's Windows CI moved off invent.kde.org in fcae51f9.
