@@ -232,7 +232,7 @@ jobs:
           Write-Host "Verified $zlibLib"
           foreach ($package in @('libs/zlib', 'libs/openssl')) {
             Write-Host "Building ARM64 dependency: $package"
-            & python "$env:CRAFT_MASTER_LOCATION/CraftMaster.py" --config $env:CRAFT_MASTER_CONFIG --target $env:CRAFT_TARGET -c $package
+            & python '.github/scripts/arm64_craft_retry.py' -- python "$env:CRAFT_MASTER_LOCATION/CraftMaster.py" --config $env:CRAFT_MASTER_CONFIG --target $env:CRAFT_TARGET -c $package
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
           New-Item -ItemType Directory -Force $markers | Out-Null
@@ -260,7 +260,7 @@ jobs:
             "changed=false" >> $env:GITHUB_OUTPUT
             exit 0
           }
-          & python "$env:CRAFT_MASTER_LOCATION/CraftMaster.py" --config $env:CRAFT_MASTER_CONFIG --target $env:CRAFT_TARGET -c 'libs/qt6/qtbase'
+          & python '.github/scripts/arm64_craft_retry.py' -- python "$env:CRAFT_MASTER_LOCATION/CraftMaster.py" --config $env:CRAFT_MASTER_CONFIG --target $env:CRAFT_TARGET -c 'libs/qt6/qtbase'
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           New-Item -ItemType Directory -Force $markers | Out-Null
           Set-Content $marker 'complete' -Encoding ascii
@@ -287,7 +287,7 @@ jobs:
             "changed=false" >> $env:GITHUB_OUTPUT
             exit 0
           }
-          & python "$env:CRAFT_MASTER_LOCATION/CraftMaster.py" --config $env:CRAFT_MASTER_CONFIG --target $env:CRAFT_TARGET -c 'libs/qt6/qtdeclarative'
+          & python '.github/scripts/arm64_craft_retry.py' -- python "$env:CRAFT_MASTER_LOCATION/CraftMaster.py" --config $env:CRAFT_MASTER_CONFIG --target $env:CRAFT_TARGET -c 'libs/qt6/qtdeclarative'
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           New-Item -ItemType Directory -Force $markers | Out-Null
           Set-Content $marker 'complete' -Encoding ascii
@@ -316,7 +316,7 @@ jobs:
           }
           foreach ($package in @('libs/qt6/qtwebsockets', 'libs/qt/qtsvg', 'libs/qt6/qt5compat')) {
             Write-Host "Building ARM64 dependency: $package"
-            & python "$env:CRAFT_MASTER_LOCATION/CraftMaster.py" --config $env:CRAFT_MASTER_CONFIG --target $env:CRAFT_TARGET -c $package
+            & python '.github/scripts/arm64_craft_retry.py' -- python "$env:CRAFT_MASTER_LOCATION/CraftMaster.py" --config $env:CRAFT_MASTER_CONFIG --target $env:CRAFT_TARGET -c $package
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
           New-Item -ItemType Directory -Force $markers | Out-Null
@@ -346,7 +346,7 @@ jobs:
           }
           foreach ($package in @('libs/libp11', 'libs/kdsingleapplication', 'qt-libs/qtkeychain', 'kde/frameworks/tier1/karchive')) {
             Write-Host "Building ARM64 dependency: $package"
-            & python "$env:CRAFT_MASTER_LOCATION/CraftMaster.py" --config $env:CRAFT_MASTER_CONFIG --target $env:CRAFT_TARGET -c $package
+            & python '.github/scripts/arm64_craft_retry.py' -- python "$env:CRAFT_MASTER_LOCATION/CraftMaster.py" --config $env:CRAFT_MASTER_CONFIG --target $env:CRAFT_TARGET -c $package
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
           New-Item -ItemType Directory -Force $markers | Out-Null
@@ -374,7 +374,7 @@ jobs:
             "changed=false" >> $env:GITHUB_OUTPUT
             exit 0
           }
-          & python "$env:CRAFT_MASTER_LOCATION/CraftMaster.py" --config $env:CRAFT_MASTER_CONFIG --target $env:CRAFT_TARGET -c --install-deps nextcloud-client
+          & python '.github/scripts/arm64_craft_retry.py' -- python "$env:CRAFT_MASTER_LOCATION/CraftMaster.py" --config $env:CRAFT_MASTER_CONFIG --target $env:CRAFT_TARGET -c --install-deps nextcloud-client
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           New-Item -ItemType Directory -Force $markers | Out-Null
           Set-Content $marker 'complete' -Encoding ascii
