@@ -180,6 +180,8 @@ target_link_libraries(UnifiedSearchListmodelTest PRIVATE nextcloudGuiSearch)
 target_link_libraries(UnifiedSearchPeopleModelTest PRIVATE nextcloudGuiSearch)
 set_tests_properties(UnifiedSearchPeopleModelTest PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 nextcloud_add_test(ActivityListModel)
+# Keep the wall-clock benchmarks from competing with other CTest processes.
+set_tests_properties(ActivityListModelTest PROPERTIES RUN_SERIAL TRUE)
 nextcloud_add_test(SortedActivityListModel)
 nextcloud_add_test(ActivityData)
 add_executable(ActivitiesWindowQmlTest
@@ -295,6 +297,17 @@ nextcloud_add_test(BrowserReAuthController)
 nextcloud_add_test(ConnectionValidator)
 nextcloud_add_test(Folder)
 nextcloud_add_test(FolderMan)
+
+if(MSVC AND BUILD_SHELL_INTEGRATION)
+    foreach(shell_extension NCContextMenu NCOverlays)
+        add_test(NAME ${shell_extension}StaticRuntimeTest
+            COMMAND ${CMAKE_COMMAND}
+                "-DBINARY=$<TARGET_FILE:${shell_extension}>"
+                -P "${CMAKE_SOURCE_DIR}/cmake/modules/CheckStaticMsvcRuntime.cmake"
+        )
+    endforeach()
+endif()
+
 nextcloud_add_test(FolderWizard)
 # folderwizard.h includes the ui_*.h headers generated for nextcloudCore.
 target_include_directories(FolderWizardTest PRIVATE "$<TARGET_PROPERTY:nextcloudCore,BINARY_DIR>/nextcloudCore_autogen/include")
