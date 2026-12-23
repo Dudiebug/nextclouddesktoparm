@@ -81,15 +81,32 @@ jobs:
             exit 0
           fi
 
-          git checkout -B "$canary_branch" "$upstream_sha"
-          git checkout origin/arm64-tooling -- .github/scripts .github/workflows/arm64-release.yml
+          canary_ref="origin/${canary_branch}"
+          release_workflow=.github/workflows/arm64-release.yml
+          if ! existing_workflow="$(git rev-parse --verify "$canary_ref:$release_workflow" 2>/dev/null)"; then
+            echo "::error::Bootstrap $canary_branch with the ARM64 workflow using a workflow-authorized maintainer credential."
+            exit 1
+          fi
+          if [[ "$existing_workflow" != "$(git rev-parse "$tooling_sha:$release_workflow")" ]]; then
+            echo "::error::Sync $release_workflow on $canary_branch from arm64-tooling using a workflow-authorized maintainer credential."
+            exit 1
+          fi
+
+          # Keep the token from writing any workflow files, including unrelated
+          # upstream changes. Build the new snapshot on the existing canary tip.
+          git switch --detach "$canary_ref"
+          git read-tree --reset -u "$upstream_sha"
+          git restore --source="$canary_ref" --staged --worktree -- .github/workflows
+          git checkout "$tooling_sha" -- .github/scripts
           mkdir -p .github
           printf '%s\n' "$upstream_sha" > "$upstream_marker"
           printf '%s\n' "$tooling_sha" > "$tooling_marker"
 
           git add .github
-          git commit -m "ci: test ARM64 overlay against ${stable_branch} ${upstream_sha:0:12}"
-          git push origin "HEAD:refs/heads/${canary_branch}" --force
+          if ! git diff --cached --quiet; then
+            git commit -m "ci: test ARM64 overlay against ${stable_branch} ${upstream_sha:0:12}"
+            git push origin "HEAD:refs/heads/${canary_branch}"
+          fi
 
           # Stable canary uses the full ARM64 build but never publishes a release.
           gh workflow run arm64-release.yml --repo "$GITHUB_REPOSITORY" --ref "$canary_branch"
